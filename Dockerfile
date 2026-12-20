@@ -1,0 +1,20 @@
+# multistage build
+# сборка проекта
+FROM maven:3.9.9-eclipse-temurin-17 AS builder
+
+WORKDIR /build
+
+COPY pom.xml .
+RUN mvn -B dependency:go-offline
+
+COPY src ./src
+RUN mvn -B package
+
+# запуск проекта (с пред этапа ничего не переносится в запуск)
+FROM eclipse-temurin:17-jre
+
+WORKDIR /app
+
+COPY --from=builder /build/target/link-shortening-service-1.0.0.jar app.jar
+
+ENTRYPOINT ["java", "-jar", "app.jar"]
