@@ -1,5 +1,17 @@
 # Link Shortening Service
 
+## Запуск из Docker
+
+Образ опубликован в GitHub Container Registry:
+
+`ghcr.io/nadya-a/link-shortening-service:1.0.0`
+
+Скачать и запустить:
+
+```bash
+docker pull --platform linux/amd64 ghcr.io/nadya-a/link-shortening-service:1.0.0
+docker run --platform linux/amd64 -it --rm ghcr.io/nadya-a/link-shortening-service:1.0.0
+
 ## Как создавался и как работает сервис
 
 Задание было на создание консольного сервиса, который сокращает ссылки и позволяет ограничить количество переходов по ним. По заданию у ссылки должен быть срок действия, у пользователя свой UUID, чтобы можно было связать созданные ссылки с конкретным пользователем.
