@@ -11,6 +11,9 @@
 ```bash
 docker pull --platform linux/amd64 ghcr.io/nadya-a/link-shortening-service:1.0.0
 docker run --platform linux/amd64 -it --rm ghcr.io/nadya-a/link-shortening-service:1.0.0
+```
+
+После запуска в консоли появится меню сервиса
 
 ## Как создавался и как работает сервис
 
